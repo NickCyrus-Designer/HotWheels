@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hot Wheels: A Multimodal Archive Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: 'Roboto', -apple-system, sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #222;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+  h1.title {
+    font-family: 'Noto Serif', serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.15;
+    text-align: center;
+    margin: 40px 0 8px;
+    color: #111;
+  }
+  h2.subtitle {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+    font-size: 20px;
+    text-align: center;
+    color: #555;
+    margin: 0 0 32px;
+  }
+  .authors {
+    text-align: center;
+    font-size: 18px;
+    margin: 8px 0 4px;
+  }
+  .authors a { color: #1a5fb4; text-decoration: none; }
+  .authors a:hover { text-decoration: underline; }
+  .affiliation {
+    text-align: center;
+    font-size: 15px;
+    color: #666;
+    margin: 4px 0 24px;
+  }
+  .venue {
+    text-align: center;
+    font-size: 15px;
+    color: #888;
+    font-style: italic;
+    margin: 4px 0 32px;
+  }
+  .links {
+    text-align: center;
+    margin: 24px 0 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .links a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #f4f4f6;
+    border: 1px solid #dcdce0;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #222;
+    font-size: 15px;
+    font-weight: 400;
+    transition: background 0.15s;
+  }
+  .links a:hover { background: #e9e9ee; }
+  .teaser {
+    text-align: center;
+    margin: 24px 0 12px;
+  }
+  .teaser img { max-width: 100%; height: auto; }
+  .teaser-caption {
+    text-align: center;
+    font-style: italic;
+    color: #555;
+    font-size: 15px;
+    margin: 8px auto 32px;
+    max-width: 780px;
+    line-height: 1.5;
+  }
+  h2.section {
+    font-family: 'Noto Serif', serif;
+    font-weight: 700;
+    font-size: 28px;
+    margin: 48px 0 16px;
+    color: #111;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 6px;
+  }
+  h3.subsection {
+    font-family: 'Noto Serif', serif;
+    font-weight: 700;
+    font-size: 22px;
+    margin: 40px 0 12px;
+    color: #222;
+  }
+  h4.query {
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    margin: 36px 0 12px;
+    color: #111;
+  }
+  h4.query .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    margin-left: 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+  .tag.success { background: #e6f4ea; color: #1e7f3e; }
+  .tag.partial { background: #fef6e0; color: #a06600; }
+  .tag.failure { background: #fbe9e7; color: #b3261e; }
+  .tag.l1win   { background: #f3e8ff; color: #6b21a8; border: 1px solid #a855f7; }
+  .tag.l2win   { background: #fce7f3; color: #9d174d; border: 1px solid #ec4899; }
+  p { margin: 12px 0; }
+  ul { margin: 12px 0; padding-left: 24px; }
+  ul li { margin: 4px 0; }
+  figure {
+    margin: 24px auto;
+    text-align: center;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+  }
+  figcaption {
+    font-size: 14px;
+    color: #666;
+    font-style: italic;
+    margin-top: 8px;
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+  }
+  .figure-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 24px 0;
+  }
+  .figure-pair figure { margin: 0; }
+  .figure-pair img { width: 100%; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  th { font-weight: 500; background: #fafafa; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  pre {
+    background: #f6f7f9;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 16px 20px;
+    overflow-x: auto;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  code { font-family: 'Roboto Mono', monospace; font-size: 0.92em; background: #f4f4f6; padding: 1px 5px; border-radius: 3px; }
+  pre code { background: none; padding: 0; }
+  blockquote {
+    border-left: 3px solid #ddd;
+    margin: 16px 0;
+    padding: 4px 20px;
+    color: #555;
+    font-style: italic;
+  }
+  hr { border: none; border-top: 1px solid #eee; margin: 48px 0; }
+
+  /* Corpus composition pie charts */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin: 28px 0;
+  }
+  .stat-card {
+    background: #fafafa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px 24px;
+  }
+  .stat-card h4 {
+    font-family: 'Noto Serif', serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0 0 12px;
+    color: #222;
+  }
+  .stat-inner {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+  .stat-card svg { display: block; max-width: 100%; height: auto; }
+  .pie-legend {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 13px;
+  }
+  .pie-legend li {
+    display: grid;
+    grid-template-columns: 14px 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 4px 0;
+    line-height: 1.35;
+  }
+  .pie-legend .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .pie-legend .val {
+    font-variant-numeric: tabular-nums;
+    color: #666;
+    font-size: 12px;
+  }
+  @media (max-width: 720px) {
+    .stat-grid { grid-template-columns: 1fr; }
+    .stat-inner { grid-template-columns: 160px 1fr; gap: 14px; }
+  }
+  .footer {
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+    margin-top: 60px;
+  }
+
+  /* Horizontal carousels for query examples */
+  .carousel-hint {
+    font-size: 12px;
+    color: #999;
+    text-align: right;
+    margin: 8px 0 -8px;
+    letter-spacing: 0.5px;
+    font-family: 'Roboto', sans-serif;
+  }
+  .carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 12px 4px 24px;
+    margin: 12px -4px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: #ccc transparent;
+  }
+  .carousel::-webkit-scrollbar { height: 8px; }
+  .carousel::-webkit-scrollbar-track { background: transparent; }
+  .carousel::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+  .carousel .card {
+    flex: 0 0 460px;
+    scroll-snap-align: start;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px 22px;
+    background: #fafafa;
+    display: flex;
+    flex-direction: column;
+  }
+  .carousel .card h4.query {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .carousel .card p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    margin: 8px 0;
+  }
+  .carousel .card .card-images {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .carousel .card .card-images a { display: block; }
+  .carousel .card .card-images img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    display: block;
+  }
+  .carousel .card .card-images .pair {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .carousel .card .card-caption {
+    font-size: 12.5px;
+    color: #666;
+    font-style: italic;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* Lightbox for click-to-expand images */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.6);
+    cursor: default;
+    border-radius: 4px;
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 300;
+  }
+  .lightbox-close:hover { background: rgba(255, 255, 255, 0.16); }
+  .lightbox-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Roboto', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  @media (max-width: 640px) {
+    .carousel .card { flex: 0 0 85vw; }
+  }
+  /* ================================================================
+     PDF / print styles — makes the site export cleanly via browser
+     print-to-PDF. Rules:
+       * flatten horizontal carousels to vertical, one card per section
+       * cap all image heights so no single card overflows a page
+       * force background colors + tag colors to print
+       * modern break-inside alongside deprecated page-break-inside
+       * prevent orphan headings dangling at page bottoms
+     ================================================================ */
+  @media print {
+    /* Force color fidelity — Chromium & Safari respect this to include
+       tag backgrounds, card tints, and code-block backgrounds in the PDF. */
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    /* Compact container: use the whole print margin, not a narrow web column */
+    body { background: #fff !important; font-size: 10.5pt; }
+    .container { max-width: 100%; padding: 0; }
+
+    /* Keep headings with their content */
+    h1, h2, h3, h4, h5, h6 { page-break-after: avoid; break-after: avoid; }
+    p { orphans: 3; widows: 3; }
+
+    /* Hide interactive-only affordances */
+    .carousel-hint { display: none !important; }
+    .lightbox { display: none !important; }
+
+    /* Top nav links: flatten "button" look for paper */
+    .links a {
+      background: transparent !important;
+      border: 1px solid #999;
+      color: #222 !important;
+    }
+
+    /* Teaser image: cap so it doesn't hog the first page */
+    .teaser img { max-height: 3.5in; width: auto; max-width: 100%; }
+
+    /* Carousels: flatten to a vertical column, no scrolling */
+    .carousel {
+      display: block !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      margin: 12px 0 !important;
+    }
+    .carousel .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      display: block !important;
+      background: #fafafa !important;
+      border: 1px solid #ddd !important;
+      margin: 0 0 16px !important;
+      padding: 14px 18px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .carousel .card h4.query { margin-top: 0; page-break-after: avoid; break-after: avoid; }
+    .carousel .card .card-images { margin-top: 10px; }
+    .carousel .card .card-images img {
+      max-height: 3.5in;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      display: block;
+      object-fit: contain;
+    }
+    /* Multi-image pairs stay stacked (already are on screen), just enforce for print */
+    .carousel .card .card-images .pair { display: block !important; }
+    .carousel .card .card-images .pair a + a { margin-top: 8px; display: block; }
+    /* When a card has multiple images (pair OR sibling anchors), shrink each so all fit */
+    .carousel .card .card-images .pair img,
+    .carousel .card .card-images a ~ a img,
+    .carousel .card .card-images a + .pair img {
+      max-height: 2.4in;
+    }
+
+    /* Figures outside carousels (pipeline diagram, mis-seeing dossier images) */
+    figure { page-break-inside: avoid; break-inside: avoid; margin: 12px auto; }
+    figure img {
+      max-height: 4in;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
+      display: block;
+    }
+    figcaption { page-break-before: avoid; break-before: avoid; }
+
+    /* Pipeline SVG: cap so it fits one page */
+    figure svg { max-height: 8in; width: 100%; height: auto; display: block; }
+
+    /* Pie chart grid: keep 2×2, don't split cards across pages */
+    .stat-grid {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 16px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .stat-card {
+      background: #fafafa !important;
+      border: 1px solid #ddd !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Code blocks */
+    pre {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      background: #f6f7f9 !important;
+      font-size: 9pt;
+    }
+
+    /* Tables */
+    table { page-break-inside: avoid; break-inside: avoid; }
+
+    /* Section dividers should not orphan the next heading */
+    hr { margin: 24px 0; page-break-after: avoid; break-after: avoid; }
+
+    /* Don't append URL text after links — that's a common print stylesheet default */
+    a[href]:after { content: none !important; }
+  }
+  @media (max-width: 640px) {
+    h1.title { font-size: 30px; }
+    h2.subtitle { font-size: 17px; }
+    h2.section { font-size: 22px; }
+    .figure-pair { grid-template-columns: 1fr; }
+    .links { gap: 12px; }
+    .links a { padding: 8px 14px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1 class="title">Hot Wheels: Semantic Image Search</h1>
+  <h2 class="subtitle">A Multimodal Archive Companion</h2>
+
+  <div class="authors">
+    <a href="#">Nick Amirkhani</a>
+  </div>
+  <div class="affiliation">MA Design for Digital Futures · Technische Hochschule Nürnberg</div>
+  <div class="venue">Level 2 · <em>The Companion</em> &nbsp;·&nbsp; CompSci for Designers 2 · Semester Final Project · 2026</div>
+
+  <div class="links">
+    <a href="https://colab.research.google.com/drive/1iqICVVFIjWswlJ-G4LWVY7GoFarcPFB1?usp=sharing" target="_blank" rel="noopener">Notebook (Colab)</a>
+    <a href="hot-wheels-report.pdf" download>Report (PDF)</a>
+    <a href="https://drive.google.com/drive/folders/1VltL-kaaqy1KGQCfiG1Me0UQ37e5C45p?usp=sharing" target="_blank" rel="noopener">Corpus &amp; files</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+
+  <div class="teaser">
+    <img src="images/q04_red_bmw.png" alt="Hot Wheels teaser: Gradio search results for 'red BMW', showing red BMWs plus one incorrect match caused by a red truck in the background.">
+  </div>
+  <div class="teaser-caption">
+    A semantic search engine over a personal archive of 71 street photographs of cars in Munich and Nuremberg (mostly BMWs) built to probe how SigLIP embeddings and a VLM-captioned index compare when you ask increasingly specific questions of the same corpus.
+  </div>
+
+  <h2 class="section">Abstract</h2>
+  <p>
+    <em>Hot Wheels</em> is a two-level image retrieval system built over a personal archive of 71 spontaneous "point-and-shoot" street photographs of cars, roughly three-quarters of which are BMWs. Level 1 (<em>The Finder</em>) performs pure vision retrieval using SigLIP image embeddings and cosine similarity in a shared text–image latent space. Level 2 (<em>The Companion</em>) generates structured captions for every image with a quantized Gemma 3 VLM, embeds those captions in the same space, and lets the same query hit either route. Across 11 progressively harder queries in Level 1 and 5 head-to-head Level 1 vs Level 2 comparisons, the study characterises where each route succeeds, where it hallucinates, and what that reveals about the difference between "seeing pixels" and "reading captions of pixels." The corpus and both pre-built cache artifacts are distributed as a single public Google Drive folder, pulled into Colab via <code>gdown</code> on first run. No Drive mount, no per-user setup, no GPU jobs needed to reproduce the demo.
+  </p>
+
+  <h2 class="section">Dataset</h2>
+  <p>
+    The corpus consists of 71 original photographs taken with an iPhone 17, in landscape orientation, on the streets of Munich and Nuremberg. All images are JPEGs captured spontaneously. No staging, no composition rules, whatever the sidewalk offered on the walk that day.
+  </p>
+
+  <h3 class="subsection">Experimental Design & Brand Rationale</h3>
+  <p>
+    The dataset is <strong>intentionally skewed</strong>: BMW comprises roughly three-quarters of the collection. This distribution is deliberate. The heavy BMW volume tests whether the retrieval system can distinguish subtle <em>intra-brand</em> variations (different model types, series, and years). The remaining 18 non-BMW images act as a control group, checking whether the engine's baseline cross-brand classification stays robust under an imbalanced training-adjacent regime. On a more personal note, I chose BMW as the anchor brand to become more familiar with the marque and its model lineage.
+  </p>
+
+  <h3 class="subsection">Composition & Metadata</h3>
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <h4>Brand</h4>
+    <div class="stat-inner">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brand distribution pie chart"><path d="M 100.0,100.0 L 100.00,18.00 A 82,82 0 1,1 18.02,101.81 Z" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 18.02,101.81 A 82,82 0 0,1 36.54,48.07 Z" fill="#8b5cf6" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 36.54,48.07 A 82,82 0 0,1 46.68,37.71 Z" fill="#a3a3a3" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 46.68,37.71 A 82,82 0 0,1 58.48,29.29 Z" fill="#059669" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 58.48,29.29 A 82,82 0 0,1 100.00,18.00 Z" fill="#f97316" stroke="#fff" stroke-width="1.5"/></svg>
+    <ul class="pie-legend">
+      <li><span class="dot" style="background:#1e3a8a"></span><span class="lbl">BMW</span><span class="val">53 (74.6%)</span></li>
+      <li><span class="dot" style="background:#8b5cf6"></span><span class="lbl">Volkswagen</span><span class="val">8 (11.3%)</span></li>
+      <li><span class="dot" style="background:#a3a3a3"></span><span class="lbl">Mercedes-Benz</span><span class="val">2 (2.8%)</span></li>
+      <li><span class="dot" style="background:#059669"></span><span class="lbl">Skoda</span><span class="val">2 (2.8%)</span></li>
+      <li><span class="dot" style="background:#f97316"></span><span class="lbl">Other (6)</span><span class="val">6 (8.5%)</span></li>
+    </ul>
+    </div>
+  </div>
+  <div class="stat-card">
+    <h4>Body style</h4>
+    <div class="stat-inner">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body style distribution pie chart"><path d="M 100.0,100.0 L 100.00,18.00 A 82,82 0 0,1 178.63,123.26 Z" fill="#4e79a7" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 178.63,123.26 A 82,82 0 0,1 96.37,181.92 Z" fill="#f28e2b" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 96.37,181.92 A 82,82 0 0,1 21.37,123.26 Z" fill="#59a14f" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 21.37,123.26 A 82,82 0 0,1 22.47,73.28 Z" fill="#76b7b2" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 22.47,73.28 A 82,82 0 0,1 52.39,33.24 Z" fill="#edc948" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 52.39,33.24 A 82,82 0 0,1 78.48,20.87 Z" fill="#b07aa1" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 78.48,20.87 A 82,82 0 0,1 92.75,18.32 Z" fill="#ff9da7" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 92.75,18.32 A 82,82 0 0,1 100.00,18.00 Z" fill="#9c755f" stroke="#fff" stroke-width="1.5"/></svg>
+    <ul class="pie-legend">
+      <li><span class="dot" style="background:#4e79a7"></span><span class="lbl">Hatchback</span><span class="val">21 (29.6%)</span></li>
+      <li><span class="dot" style="background:#f28e2b"></span><span class="lbl">Sedan</span><span class="val">15 (21.1%)</span></li>
+      <li><span class="dot" style="background:#59a14f"></span><span class="lbl">SUV</span><span class="val">14 (19.7%)</span></li>
+      <li><span class="dot" style="background:#76b7b2"></span><span class="lbl">Wagon</span><span class="val">7 (9.9%)</span></li>
+      <li><span class="dot" style="background:#edc948"></span><span class="lbl">MPV</span><span class="val">7 (9.9%)</span></li>
+      <li><span class="dot" style="background:#b07aa1"></span><span class="lbl">Convertible</span><span class="val">4 (5.6%)</span></li>
+      <li><span class="dot" style="background:#ff9da7"></span><span class="lbl">Coupe</span><span class="val">2 (2.8%)</span></li>
+      <li><span class="dot" style="background:#9c755f"></span><span class="lbl">Pickup</span><span class="val">1 (1.4%)</span></li>
+    </ul>
+    </div>
+  </div>
+  <div class="stat-card">
+    <h4>Camera angle</h4>
+    <div class="stat-inner">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Camera angle distribution pie chart"><path d="M 100.0,100.0 L 100.00,18.00 A 82,82 0 0,1 165.69,149.07 Z" fill="#4e79a7" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 165.69,149.07 A 82,82 0 0,1 21.37,123.26 Z" fill="#f28e2b" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 21.37,123.26 A 82,82 0 0,1 100.00,18.00 Z" fill="#59a14f" stroke="#fff" stroke-width="1.5"/></svg>
+    <ul class="pie-legend">
+      <li><span class="dot" style="background:#4e79a7"></span><span class="lbl">Front</span><span class="val">25 (35.2%)</span></li>
+      <li><span class="dot" style="background:#f28e2b"></span><span class="lbl">Rear</span><span class="val">25 (35.2%)</span></li>
+      <li><span class="dot" style="background:#59a14f"></span><span class="lbl">Side</span><span class="val">21 (29.6%)</span></li>
+    </ul>
+    </div>
+  </div>
+  <div class="stat-card">
+    <h4>Colour</h4>
+    <div class="stat-inner">
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Colour distribution pie chart"><path d="M 100.0,100.0 L 100.00,18.00 A 82,82 0 0,1 173.31,136.74 Z" fill="#1a1a1a" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 173.31,136.74 A 82,82 0 0,1 82.01,180.00 Z" fill="#6b7280" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 82.01,180.00 A 82,82 0 0,1 30.23,143.08 Z" fill="#1e40af" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 30.23,143.08 A 82,82 0 0,1 18.98,87.35 Z" fill="#f1f5f9" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 18.98,87.35 A 82,82 0 0,1 36.54,48.07 Z" fill="#94a3b8" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 36.54,48.07 A 82,82 0 0,1 52.39,33.24 Z" fill="#dc2626" stroke="#fff" stroke-width="1.5"/><path d="M 100.0,100.0 L 52.39,33.24 A 82,82 0 0,1 100.00,18.00 Z" fill="#a78bfa" stroke="#fff" stroke-width="1.5"/></svg>
+    <ul class="pie-legend">
+      <li><span class="dot" style="background:#1a1a1a"></span><span class="lbl">Black</span><span class="val">23 (32.4%)</span></li>
+      <li><span class="dot" style="background:#6b7280"></span><span class="lbl">Grey</span><span class="val">15 (21.1%)</span></li>
+      <li><span class="dot" style="background:#1e40af"></span><span class="lbl">Dark blue</span><span class="val">9 (12.7%)</span></li>
+      <li><span class="dot" style="background:#f1f5f9"></span><span class="lbl">White</span><span class="val">8 (11.3%)</span></li>
+      <li><span class="dot" style="background:#94a3b8"></span><span class="lbl">Silver</span><span class="val">6 (8.5%)</span></li>
+      <li><span class="dot" style="background:#dc2626"></span><span class="lbl">Red</span><span class="val">3 (4.2%)</span></li>
+      <li><span class="dot" style="background:#a78bfa"></span><span class="lbl">Mixed / other</span><span class="val">7 (9.9%)</span></li>
+    </ul>
+    </div>
+  </div>
+</div>
+
+  <p style="font-size: 14px; color: #666; margin-top: 8px;"><em>Total: 71 photographs. Brand skew is deliberate (see Experimental Design above). Camera angles are balanced across three primary photographic perspectives so the engine has to handle varying viewpoints. Colour distribution reflects standard European automotive trends, dominated by neutral and dark tones.</em></p>
+
+  <hr>
+
+  <h2 class="section">Approach</h2>
+  <p>
+    The system runs two parallel retrieval routes over the same corpus, converging on the same query vector. Level 1 encodes the pixels directly; Level 2 encodes machine-generated descriptions <em>of</em> the pixels. Both cache to disk after one build so downstream sessions load in seconds.
+  </p>
+  <p>
+    <strong>Storage &amp; plug-and-play bootstrap.</strong> The corpus and both cache artifacts are distributed as a single public Google Drive folder (share-set to <em>Anyone with the link</em>). It contains three top-level items: <code>Car corpus/</code> (71 JPGs), <code>car_corpus_embeddings.pkl</code> (Level 1 SigLIP image embeddings), and <code>car_captions.json</code> (Level 2 Gemma captions in structured JSON). On the first run of the bootstrap cell, the notebook uses <code>gdown.download_folder</code> to pull the entire folder into Colab's local <code>/content/car_comp_sci/</code>. From that point on the notebook reads only local paths. No Drive mount, no OAuth, no per-user setup. Because both cache files ship inside the Drive folder, a fresh Colab runtime can serve the full search interface within a minute of opening the notebook, without ever re-running SigLIP or Gemma. If a cache file is missing (e.g. someone modified the corpus), the bootstrap silently rebuilds it locally and continues.
+  </p>
+
+  <figure>
+    <svg viewBox="0 0 900 960" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline diagram showing plug-and-play Drive bootstrap and both retrieval routes." style="max-width: 100%; height: auto; display: block; margin: 0 auto 20px;">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#666"/>
+        </marker>
+        <style>
+          .box   { fill: #fafafa; stroke: #bbb; stroke-width: 1.2; }
+          .drive { fill: #f4efe1; stroke: #a68f52; stroke-width: 1.2; }
+          .l1    { fill: #eef3fa; stroke: #7695c1; }
+          .l2    { fill: #fdf5e8; stroke: #c9a35d; }
+          .cache { fill: #ffffff; stroke: #999; stroke-dasharray: 4 3; }
+          .out   { fill: #ecf5ee; stroke: #6ca678; }
+          .lbl   { font-family: Roboto, sans-serif; font-size: 13px; fill: #222; text-anchor: middle; }
+          .sub   { font-family: Roboto, sans-serif; font-size: 11px; fill: #666; text-anchor: middle; }
+          .subI  { font-family: Roboto, sans-serif; font-size: 11px; fill: #666; text-anchor: middle; font-style: italic; }
+          .route { font-family: Roboto, sans-serif; font-size: 11px; letter-spacing: 1.8px; fill: #888; text-anchor: middle; font-weight: 500; }
+          .arr   { stroke: #666; stroke-width: 1.4; fill: none; }
+        </style>
+      </defs>
+
+      <!-- ========== BOOTSTRAP: Public Drive folder → gdown → local ========== -->
+      <rect class="drive" x="315" y="15" width="270" height="75" rx="6"/>
+      <text class="lbl" x="450" y="35" font-weight="500">Public Google Drive folder</text>
+      <text class="sub" x="450" y="52">Car corpus/  (71 JPGs)</text>
+      <text class="sub" x="450" y="68">car_corpus_embeddings.pkl</text>
+      <text class="sub" x="450" y="82">car_captions.json</text>
+
+      <path class="arr" d="M 450 90 L 450 118" marker-end="url(#arr)"/>
+      <text class="subI" x="560" y="107" text-anchor="start">gdown · first run only</text>
+
+      <rect class="cache" x="335" y="120" width="230" height="42" rx="6"/>
+      <text class="lbl" x="450" y="141">/content/car_comp_sci/</text>
+      <text class="sub" x="450" y="156">unpacked into Colab session</text>
+
+      <path class="arr" d="M 450 162 L 450 178" marker-end="url(#arr)"/>
+
+      <!-- Divider between bootstrap and indexing -->
+      <line x1="60" y1="185" x2="840" y2="185" stroke="#eee" stroke-width="1"/>
+
+      <!-- ========== EVERYTHING BELOW is shifted 175px down from the original ========== -->
+
+      <!-- Corpus -->
+      <rect class="box" x="390" y="190" width="120" height="48" rx="6"/>
+      <text class="lbl" x="450" y="213">Corpus</text>
+      <text class="sub" x="450" y="229">71 street photos</text>
+
+      <!-- Fork -->
+      <path class="arr" d="M 450 238 L 450 257"/>
+      <path class="arr" d="M 180 257 L 720 257"/>
+      <path class="arr" d="M 180 257 L 180 280" marker-end="url(#arr)"/>
+      <path class="arr" d="M 720 257 L 720 280" marker-end="url(#arr)"/>
+
+      <!-- Route labels -->
+      <text class="route" x="180" y="275">LEVEL 1 · THE FINDER</text>
+      <text class="route" x="720" y="275">LEVEL 2 · THE COMPANION</text>
+
+      <!-- L1: SigLIP image encoder -->
+      <rect class="box l1" x="120" y="285" width="120" height="48" rx="6"/>
+      <text class="lbl" x="180" y="308">SigLIP</text>
+      <text class="sub" x="180" y="324">image encoder</text>
+
+      <!-- L1 → image embeddings cache -->
+      <path class="arr" d="M 180 333 L 180 360" marker-end="url(#arr)"/>
+      <rect class="box cache" x="120" y="365" width="120" height="48" rx="6"/>
+      <text class="lbl" x="180" y="388">Image embeds</text>
+      <text class="sub" x="180" y="404">cached · .pkl</text>
+
+      <!-- L2: Gemma captioner -->
+      <rect class="box l2" x="660" y="285" width="120" height="48" rx="6"/>
+      <text class="lbl" x="720" y="308">Gemma 3 4B</text>
+      <text class="sub" x="720" y="324">4-bit · captioner</text>
+
+      <!-- L2 → JSON caption -->
+      <path class="arr" d="M 720 333 L 720 360" marker-end="url(#arr)"/>
+      <rect class="box l2" x="660" y="365" width="120" height="48" rx="6"/>
+      <text class="lbl" x="720" y="388">Structured caption</text>
+      <text class="sub" x="720" y="404">JSON → NL string</text>
+
+      <!-- L2 → SigLIP text -->
+      <path class="arr" d="M 720 413 L 720 440" marker-end="url(#arr)"/>
+      <rect class="box l2" x="660" y="445" width="120" height="48" rx="6"/>
+      <text class="lbl" x="720" y="468">SigLIP</text>
+      <text class="sub" x="720" y="484">text encoder</text>
+
+      <!-- L2 → caption embeddings cache -->
+      <path class="arr" d="M 720 493 L 720 520" marker-end="url(#arr)"/>
+      <rect class="box cache" x="660" y="525" width="120" height="48" rx="6"/>
+      <text class="lbl" x="720" y="548">Caption embeds</text>
+      <text class="sub" x="720" y="564">cached · .json</text>
+
+      <!-- Middle divider -->
+      <line x1="60" y1="600" x2="840" y2="600" stroke="#eee" stroke-width="1"/>
+      <text class="route" x="450" y="593">QUERY TIME</text>
+
+      <!-- Text query -->
+      <rect class="box" x="390" y="620" width="120" height="48" rx="6"/>
+      <text class="lbl" x="450" y="643">Text query</text>
+      <text class="sub" x="450" y="659">e.g. "red BMW"</text>
+
+      <!-- Query → SigLIP text -->
+      <path class="arr" d="M 450 668 L 450 690" marker-end="url(#arr)"/>
+      <rect class="box" x="390" y="695" width="120" height="48" rx="6"/>
+      <text class="lbl" x="450" y="718">SigLIP text</text>
+      <text class="sub" x="450" y="734">query vector</text>
+
+      <!-- Fan out to both cosines -->
+      <path class="arr" d="M 450 743 L 450 760 L 180 760 L 180 780" marker-end="url(#arr)"/>
+      <path class="arr" d="M 450 743 L 450 760 L 720 760 L 720 780" marker-end="url(#arr)"/>
+
+      <!-- Image embeddings feed into L1 cosine -->
+      <path class="arr" d="M 180 413 L 60 413 L 60 798 L 118 798" marker-end="url(#arr)"/>
+      <!-- Caption embeddings feed into L2 cosine -->
+      <path class="arr" d="M 720 573 L 840 573 L 840 798 L 782 798" marker-end="url(#arr)"/>
+
+      <!-- Cosine boxes -->
+      <rect class="box" x="120" y="785" width="120" height="48" rx="6"/>
+      <text class="lbl" x="180" y="808">cosine similarity</text>
+      <text class="sub" x="180" y="824">image ⋅ query</text>
+
+      <rect class="box" x="660" y="785" width="120" height="48" rx="6"/>
+      <text class="lbl" x="720" y="808">cosine similarity</text>
+      <text class="sub" x="720" y="824">caption ⋅ query</text>
+
+      <!-- L1 output -->
+      <path class="arr" d="M 180 833 L 180 860" marker-end="url(#arr)"/>
+      <rect class="box out" x="120" y="865" width="120" height="48" rx="6"/>
+      <text class="lbl" x="180" y="888">top-k images</text>
+      <text class="sub" x="180" y="904">L1 result</text>
+
+      <!-- L2 → top-k → Gemma answer -->
+      <path class="arr" d="M 720 833 L 720 855" marker-end="url(#arr)"/>
+      <rect class="box l2" x="660" y="860" width="120" height="40" rx="6"/>
+      <text class="lbl" x="720" y="885">top-k captions</text>
+
+      <path class="arr" d="M 720 900 L 720 913" marker-end="url(#arr)"/>
+      <text class="lbl" x="720" y="928" font-size="12" font-style="italic" fill="#555">→ Gemma grounded answer + images shown</text>
+    </svg>
+    <figcaption>System diagram. A single public Drive folder ships the corpus <em>and</em> both cache files; <code>gdown</code> pulls it into Colab's local <code>/content/</code> on first run and never again. From there, two retrieval routes run in parallel over the same corpus and converge on a single query vector at inference time.</figcaption>
+  </figure>
+
+  <hr>
+
+  <h2 class="section">Level 1 · The Finder</h2>
+  <p>
+    <strong>Description.</strong> A semantic image search engine. Upload a batch of images once, the system embeds them into a vector space using SigLIP, and then any text query gets embedded into that same space and compared against every image via cosine similarity. Top matches are returned in a Gradio UI. No captions, no generation. Pure retrieval.
+  </p>
+  <p>
+    <strong>What the cache does.</strong> It skips the embedding pass on future sessions by saving the corpus embeddings to disk and loading them back later. Embedding 71 images on a T4 is fast (~5 seconds), so the cache isn't about speed. It's about not having to re-upload 71 files every time you reconnect to Colab.
+  </p>
+
+  <div class="carousel-hint">← scroll for more →</div>
+  <div class="carousel" role="region" aria-label="Level 1 query gallery">
+
+    <div class="card">
+      <h4 class="query">Query 1 · <code>BMW</code> <span class="tag success">SUCCESS</span></h4>
+      <p>Could SigLIP's embeddings distinguish car brands? With <code>top_k</code>=5, the test worked flawlessly. The engine easily understands what a BMW looks like versus other brands (I assume it can recognise the logo). Also apparently, a white BMW 1-series 5-door hatchback is the <em>most BMW that a BMW can be</em>, at cosine similarity 0.088.</p>
+      <div class="card-images">
+        <a href="images/q01_bmw.png" target="_blank"><img src="images/q01_bmw.png" alt="Top 5 results for query BMW, all five are BMWs." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 2 · <code>NOT BMW</code> <span class="tag failure">FAILURE</span></h4>
+      <p>Could I prompt the search to pull up every car which was <em>not</em> a BMW? I tried <code>NOT BMW</code> and <code>!(BMW)</code>. Neither worked. SigLIP has no concept of negation. It was trained to produce vectors for the <em>presence</em> of concepts, because that's what its training captions describe.</p>
+      <div class="card-images">
+        <div class="pair">
+          <a href="images/q02_negation_a.png" target="_blank"><img src="images/q02_negation_a.png" alt="NOT BMW still returns BMWs." loading="lazy"></a>
+          <a href="images/q02_negation_b.png" target="_blank"><img src="images/q02_negation_b.png" alt="!(BMW) also returns BMWs." loading="lazy"></a>
+        </div>
+      </div>
+      <div class="card-caption"><code>NOT BMW</code> (left) and <code>!(BMW)</code> (right). Both return BMWs.</div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 3 · Brand accuracy <span class="tag success">SUCCESS · 100%</span></h4>
+      <p>With <code>top_k</code>=20 and threshold 0.07 I tried to confuse the engine into pulling at least one Volkswagen by accident. Apparently not. I also tested with threshold 0.02, still clean. It clearly knows the difference between BMW and other brands. It wasn't easily fooled. Time to go deeper.</p>
+      <div class="card-images">
+        <a href="images/q03_brand_accuracy.png" target="_blank"><img src="images/q03_brand_accuracy.png" alt="20 results, all BMWs." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 4 · <code>red BMW</code> <span class="tag partial">SUCCESS · 66.67%</span></h4>
+      <p>Brand + colour. Something interesting happened: the model started pulling any image containing a BMW <em>and</em> the colour red, even when the red wasn't on the car. At threshold 0.07, it flagged one image with similarity 0.07 because a red truck sat in the background.</p>
+      <div class="card-images">
+        <a href="images/q04_red_bmw.png" target="_blank"><img src="images/q04_red_bmw.png" alt="Red BMW query with one wrong match caused by a red truck in the background." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 5 · <code>black BMW SUV</code> <span class="tag success">SUCCESS · 80%</span></h4>
+      <p>Brand + colour + body style. Using <code>top_k</code>=10 with threshold 0.09, the engine stayed confident on nearly every result. It was <em>more</em> confident than in previous queries. The more specific the query, the tighter the region of latent space it lands in. 2 of 10 were not SUVs (images 3 and 4).</p>
+      <div class="card-images">
+        <a href="images/q05_black_bmw_suv.png" target="_blank"><img src="images/q05_black_bmw_suv.png" alt="10 results for 'black BMW SUV', 8 SUVs and 2 non-SUVs." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 6 · + camera angle <span class="tag success">SUCCESS · 90%</span></h4>
+      <p>Adding camera angle on top of the previous query. 9 of 10 results were rear shots of a black BMW SUV parked on the street. The one exception was a front-angle shot, likely because a bicycle parked next to the car had <em>its</em> rear facing the camera. Background semantics leaked into the retrieval, just like the red truck in Query 4.</p>
+      <div class="card-images">
+        <div class="pair">
+          <a href="images/q06_camera_angle_a.png" target="_blank"><img src="images/q06_camera_angle_a.png" alt="Camera angle query, first half." loading="lazy"></a>
+          <a href="images/q06_camera_angle_b.png" target="_blank"><img src="images/q06_camera_angle_b.png" alt="Camera angle query, second half; a front-angle BMW SUV sneaks in." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 7 · <code>BMW with bike</code> <span class="tag partial">SUCCESS · 74%</span></h4>
+      <p>Double semantic concept. Things got trickier. Similarity scores dropped and more incorrect pulls appeared. Final score: 12.5 / 17. The system correctly identified a bike in <code>IMG_0657</code>, barely visible behind a man walking toward the car (who later questioned why I was photographing his BMW). Half-point images are yellow-tinted.</p>
+      <div class="card-images">
+        <a href="images/q07_bmw_bike_a.png" target="_blank"><img src="images/q07_bmw_bike_a.png" alt="BMW with bike, first batch." loading="lazy"></a>
+        <div class="pair">
+          <a href="images/q07_bmw_bike_b.png" target="_blank"><img src="images/q07_bmw_bike_b.png" alt="Second batch." loading="lazy"></a>
+          <a href="images/q07_bmw_bike_c.png" target="_blank"><img src="images/q07_bmw_bike_c.png" alt="Third batch." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 8 · <code>Volkswagen</code> <span class="tag success">SUCCESS · 90%</span></h4>
+      <p>Overall successful, with half points to two pulls where a VW was in the image but wasn't the main subject. The SEAT image impressed me. The system identified the nose of a VW poking in from the right of the frame.</p>
+      <div class="card-images">
+        <div class="pair">
+          <a href="images/q08_vw_a.png" target="_blank"><img src="images/q08_vw_a.png" alt="Volkswagen query, first batch." loading="lazy"></a>
+          <a href="images/q08_vw_b.png" target="_blank"><img src="images/q08_vw_b.png" alt="Volkswagen query, second batch." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 9 · <code>person</code> / <code>human</code> <span class="tag failure">FAILURE</span></h4>
+      <p>Could the engine retrieve images containing a semantic concept in the background? Both <code>person</code> and <code>human</code> returned zero results. This confused me. Query 4 had detected red as a background concept. The meaning has to be attached to the primary subject, or the concept needs enough pixel-space presence to compete against the car in the foreground.</p>
+      <div class="card-images">
+        <a href="images/q09_people.png" target="_blank"><img src="images/q09_people.png" alt="Query 'person' returns zero results." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 10 · <code>blue</code> <span class="tag success">SUCCESS</span></h4>
+      <p>Searching for the colour blue returned 4 blue-car images at a very low cosine threshold (highest similarity 0.02). Apparently it's easier for SigLIP to attach the meaning of blue to an image than the meaning of a person, since colour is a much simpler visual concept than a person shape competing against a car shape.</p>
+      <div class="card-images">
+        <div class="pair">
+          <a href="images/q10_blue_a.png" target="_blank"><img src="images/q10_blue_a.png" alt="Blue query, first batch." loading="lazy"></a>
+          <a href="images/q10_blue_b.png" target="_blank"><img src="images/q10_blue_b.png" alt="Blue query, second batch." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Query 11 · <code>grill</code> <span class="tag success">SUCCESS · 90%</span></h4>
+      <p>One final test, on a single car feature. I expected easy 100% given how many BMW front shots are in the corpus. It scored 90%. One image shocked me: no grill visible at all, and it still ranked higher (similarity 0.038) than several images with very clear grills. The concept of "grill" lives in a fuzzier region than I expected.</p>
+      <div class="card-images">
+        <div class="pair">
+          <a href="images/q11_grill_a.png" target="_blank"><img src="images/q11_grill_a.png" alt="Grill query, first batch." loading="lazy"></a>
+          <a href="images/q11_grill_b.png" target="_blank"><img src="images/q11_grill_b.png" alt="Grill query, second batch, includes the no-grill anomaly." loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2 class="section">Level 2 · The Companion</h2>
+  <p>
+    <strong>Description.</strong> Level 2 asks a different question: what if we retrieve over machine-generated <em>descriptions</em> of the images rather than the images themselves? A quantized Gemma 3 (4B, 4-bit) VLM captions every image in the corpus into a structured JSON blob. Those JSON captions are then flattened into natural-language strings, embedded with SigLIP's text encoder, and searched exactly like Level 1, but the vectors now represent language <em>about</em> the pictures instead of the pictures themselves.
+  </p>
+
+  <h3 class="subsection">Schema & captioning prompt</h3>
+  <p>
+    Level 1 stumbled on two things in particular: identifying people, and negative or inverse searches like "not BMWs." My motivation for building the Level 2 schema this way was to see if the RAG-based chat interface, running over VLM captions instead of pixels, could do better on those. I iterated on the schema a few times before landing on this version. The first pass used only the <code>notable_features</code> key for background details, and Gemma frequently skipped the people in a photo entirely. So I added a dedicated <code>people</code> field to explicitly scan for and describe any humans in the image.
+  </p>
+  <p>
+    I designed the object properties to best represent values useful for retrieval over this specific corpus. For fields like <code>body_style</code>, I explicitly enumerated the available options in an array to keep captioning terminology concrete, uniform, and token-efficient. For open fields like <code>car_features</code> and <code>setting</code>, I gave the VLM creative freedom, trusting Gemma to describe extra detail. Each captioning call is capped at 400 output tokens.
+  </p>
+<pre><code>CAPTION_PROMPT = """Analyze this photograph of a vehicle. Respond with ONLY a valid JSON object using these exact fields:
+
+- make_model: string, best-guess make and model, or "unknown"
+- car_features: string, visual features of the car itself
+- colors: array of strings, dominant colors visible
+- body_style: one of [sedan, coupe, hatchback, SUV, wagon, convertible, pickup, van, other]
+- setting: string, brief description of location/context
+- lighting: one of [daytime, nighttime, dusk, dawn, indoor, unclear]
+- angle: one of [front, rear, side, three-quarter-front, three-quarter-rear, top, other], describing car
+- notable_features: array of strings, distinguishing details in background and foreground of photo
+- people: string, list any people visible in the image, and describe them
+
+Output ONLY the JSON object. No preamble, no explanation, no code fences."""</code></pre>
+
+  <p><em>Structured fields keep the vocabulary tight where uniformity matters; free-text fields let Gemma describe context.</em></p>
+
+  <h3 class="subsection">Grounded chat examples</h3>
+  <p>
+    The Level 2 pipeline also drives a "chat with your archive" tab in the Gradio UI. Retrieval happens over the caption embeddings, and Gemma answers each question grounded in the top-k captions of the images it just retrieved (which are shown alongside the answer). The examples below are real chat sessions against the corpus, showing what the system gets right, where it improvises, and where it hallucinates.
+  </p>
+
+  <div class="carousel-hint">← scroll for more →</div>
+  <div class="carousel" role="region" aria-label="Grounded chat gallery">
+
+    <div class="card">
+      <h4 class="query">Chat 1 · Negation test <span class="tag failure">FAILURE</span></h4>
+      <p>My query: <code>find images without BMW in them</code>. Retrieval can't do "without." This is my Query 2 finding from Level 1 all over again: SigLIP has no concept of negation, so the text encoder embeds "find images without BMW in them" into roughly the same region of vector space as "find images with BMW in them." The word BMW dominates the vector; "without" contributes almost nothing. Gemma then confabulates to please me, cherry-picking BMW images that happen to have other brands in the background rather than actually finding photos that exclude BMW itself.</p>
+      <div class="card-images">
+        <a href="images/chat_q1_negation.png"><img src="images/chat_q1_negation.png" alt="Grounded chat: 'find images without BMW in them' returning BMWs." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Chat 2 · <code>car and person</code> <span class="tag partial">FAILURE, BUT BETTER THAN L1</span></h4>
+      <p>Technically an improvement over Level 1. I'd consider this more of a success than Level 1, only because the VLM was able to accurately tell me that image 6 had people in the background. It also did a good job of explaining that none of the images pulled had people directly in the foreground or interacting with the vehicles. This made me curious to test the same query against Level 1 in the comparison system (see head-to-head below).</p>
+      <div class="card-images">
+        <a href="images/chat_q2_car_and_people.png"><img src="images/chat_q2_car_and_people.png" alt="Grounded chat: 'car and person' with observations about background people." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Chat 3 · <code>volkswagen</code> <span class="tag failure">FAILURE</span></h4>
+      <p>A simple brand test for Level 2, and it did not perform nearly as well as the Level 1 SigLIP system. It seems to struggle quite a bit here: only 1 of the 7 images retrieved was actually a Volkswagen. Gemma at least recognized the one VW that was pulled. I'm noticing Level 2 isn't really in control of which images it pulls, but it's good at analyzing what was pulled after the fact.</p>
+      <div class="card-images">
+        <a href="images/chat_q3_vw.png"><img src="images/chat_q3_vw.png" alt="Grounded chat: 'volkswagen' pulling mostly BMWs." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Chat 4 · <code>rear end</code> <span class="tag success">SUCCESS · 63%</span></h4>
+      <p>Technically a success, but still not quite performing as well as the Level 1 system. Passing with a score of 63%.</p>
+      <div class="card-images">
+        <a href="images/chat_q4_rear_end.png"><img src="images/chat_q4_rear_end.png" alt="Grounded chat: 'rear end' pulling mostly correct rear-view BMWs." loading="lazy"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <hr>
+
+  <h2 class="section">Level 1 vs Level 2 · Head-to-head</h2>
+  <p>
+    The Gradio UI includes a "Compare retrieval routes" tab that runs the same query through both systems side by side. Across every shared query I tried, Level 1 (SigLIP over pixels) outperformed Level 2 (SigLIP over captions). The pattern is consistent enough that it points to something structural, not incidental.
+  </p>
+
+  <div class="carousel-hint">← scroll for more →</div>
+  <div class="carousel" role="region" aria-label="Level 1 vs Level 2 shared query gallery">
+
+    <div class="card">
+      <h4 class="query">Shared Query 1 · <code>red bmw</code> <span class="tag l1win">L1 WINNER</span></h4>
+      <p>Level 1 was more accurate. All 5 retrieved images contained at least a BMW and/or the colour red, while Level 2 had overall lower cosine similarities. Level 2's second image was more inaccurate than Level 1's: a white BMW with zero red anywhere in the frame.</p>
+      <div class="card-images">
+        <a href="images/sq1_red_bmw.png" target="_blank"><img src="images/sq1_red_bmw.png" alt="Level 1 vs Level 2 side-by-side for 'red bmw'." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Shared Query 2 · <code>bike</code> <span class="tag l1win">L1 WINNER</span></h4>
+      <p>Again, Level 1 considerably outperforms Level 2. Level 1 surfaces an image where a bike sits in the bottom-right corner. Level 2's top hits contain no bike anywhere. See Mis-seeing dossier 2 below.</p>
+      <div class="card-images">
+        <a href="images/sq3_bike.png" target="_blank"><img src="images/sq3_bike.png" alt="Level 1 vs Level 2 for 'bike'." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Shared Query 3 · <code>bmw SUV back angle</code> <span class="tag l1win">L1 WINNER</span></h4>
+      <p>Top 3 hits of Level 2 are not from a back angle at all. Semantically mixed up, hallucinating again. Level 1 handles the compositional query cleanly.</p>
+      <div class="card-images">
+        <a href="images/sq4_bmw_suv_a.png" target="_blank"><img src="images/sq4_bmw_suv_a.png" alt="Shared Query 4, first comparison." loading="lazy"></a>
+        <a href="images/sq4_bmw_suv_b.png" target="_blank"><img src="images/sq4_bmw_suv_b.png" alt="Shared Query 4, top 2 hits shown." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Shared Query 4 · <code>blue car</code> <span class="tag l1win">L1 WINNER</span></h4>
+      <p>Level 1 returns blue cars. Level 2 returns white ones. At this point the pattern is clear: on visually grounded queries over this corpus, VLM-mediated retrieval loses to direct pixel retrieval. See the "When does Level 2 win?" section below for cases where the balance might flip.</p>
+      <div class="card-images">
+        <a href="images/sq5_blue.png" target="_blank"><img src="images/sq5_blue.png" alt="Level 1 vs Level 2 for 'blue car'." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Shared Query 5 · <code>car and person</code> <span class="tag l2win">L2 WINNER</span></h4>
+      <p>The first head-to-head where Level 2 actually beats Level 1. Level 2 pulled at least one image with a car <em>and</em> a person visible in the background, whereas Level 1's retrieval brought up 0 images with any people visible in them. This matches the intuition from the "When does Level 2 win?" section: caption-mediated retrieval has a shot at concepts that the pixel encoder either can't attend to or can't disentangle from the dominant subject (the car).</p>
+      <div class="card-images">
+        <a href="images/sq6_car_and_person.png"><img src="images/sq6_car_and_person.png" alt="Level 1 vs Level 2 for 'car and person' — L2 pulls at least one image with a person." loading="lazy"></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4 class="query">Shared Query 6 · <code>volkswagen</code> <span class="tag l1win">L1 WINNER</span></h4>
+      <p>Another straight brand test. Clear winner is Level 1. Level 2's caption vectors get pulled toward images that <em>describe</em> like a Volkswagen (hatchback silhouette, generic body-style vocabulary) even when the actual brand in the frame is a BMW. Level 1 continues to just <em>see</em> the VW. See Mis-seeing dossier 1 below for the mechanism behind why Level 2 keeps returning a specific BMW for this query.</p>
+      <div class="card-images">
+        <a href="images/sq7_vw_v2.png"><img src="images/sq7_vw_v2.png" alt="Level 1 vs Level 2 for 'volkswagen', L1 wins again." loading="lazy"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <h3 class="subsection">Case studies · Mis-seeing dossiers</h3>
+  <p>
+    The two Level 2 failures above are worth a closer look. Each shows a distinct mechanism by which caption-mediated retrieval breaks, different in character from the ways Level 1 broke in the atlas above.
+  </p>
+
+  <h4 class="query">Mis-seeing dossier 1 · No Volks</h4>
+  <p>
+    I analysed the Level 2 image to find out why it was pulled when I typed <code>volkswagen</code>. There are no visible signs of VW, and the caption itself does not contain the word. Perhaps most of the semantic meaning of the caption (<em>white, grey, hatchback, grille, LED headlights</em>) caused the system to hallucinate and grab this vector, because many vectors in the latent space for VW share those same semantic descriptors. Caption-based retrieval, it seems, can easily hallucinate: no pixels are consulted at query time, so any caption that <em>sounds like</em> a VW may be treated as one. Surprising, considering the word "BMW" appears in the image.
+  </p>
+  <figure>
+    <a href="images/mis1_vw.png"><img src="images/mis1_vw.png" alt="Analysis of a mis-retrieved image with no visible VW branding." loading="lazy"></a>
+    <figcaption>Mis-seeing dossier 1. Level 2 believes this is a plausible answer to <code>volkswagen</code> because its caption <em>reads like</em> a VW, even though the BMW badge is right there.</figcaption>
+  </figure>
+
+  <h4 class="query">Mis-seeing dossier 2 · Not even a little bit of bike</h4>
+  <p>
+    Comparing the top hits from both routes on <code>bike</code>: Level 1 (SigLIP) actually pulls an image where a bike is present in the bottom right corner. In the Level 2 result there's simply no bike. I think we're seeing hallucination driven by semantic concepts like "black," "silver," "alloy wheels" that live closer to "bike" in caption-text latent space than they should.
+  </p>
+  <figure>
+    <a href="images/mis2_bike.png"><img src="images/mis2_bike.png" alt="Bike misseeing analysis." loading="lazy"></a>
+    <figcaption>Mis-seeing dossier 2. Caption vocabulary drifts the query toward images that <em>describe</em> bike-adjacent things without containing a bike.</figcaption>
+  </figure>
+
+  <hr>
+
+  <h2 class="section">Takeaways</h2>
+  <p>
+    Across every shared query except one, direct SigLIP retrieval over pixels beat SigLIP retrieval over VLM-generated captions. But Level 2 pulled ahead in one clear case, and did something else Level 1 fundamentally can't.
+  </p>
+  <p>
+    <strong>Where Level 2 won retrieval.</strong> Shared Query 5 (<code>car and person</code>) — Level 1 returned zero images with visible people, Level 2 pulled at least one. Small background concepts like people never accumulate enough pixel signal to compete against the car-shaped dominant subject. Level 2 sidesteps this by having a captioner <em>describe</em> what's in the frame, including things the image encoder would never surface on its own.
+  </p>
+  <p>
+    <strong>Where the grounded chat did something Level 1 can't do at all.</strong> Beyond retrieval, Level 2 can articulate what's <em>missing</em>. When <code>car and person</code> pulled seven images with people only in the background, Gemma explicitly said none of them showed people directly interacting with the vehicles. That kind of readout — narrating the results with knowledge of what wasn't found — is only possible because a language model is doing the summarization. Level 1 can only rank; it can't reflect.
+  </p>
+
+  <h3 class="subsection">When does Level 2 win?</h3>
+  <p>
+    On this corpus, with these queries, Level 2 never won outright. That's a real finding, not something to hide. But it's also a finding about <em>the queries I chose</em>, and it's worth being explicit about why.
+  </p>
+  <p>
+    Every query I tested (brands, colours, body styles, camera angles, isolated features like "grill" or "bike") is <strong>visually grounded</strong>. Each concept has a direct, learnable signature in pixel space that SigLIP was already trained on. For queries like these, Level 2 is strictly downstream of Level 1: it observes the same pixels, then throws most of them away, then tries to retrieve using what's left. It can't win.
+  </p>
+  <p>
+    Level 2 should theoretically win on queries where the <em>caption articulates something the pixels don't cluster around</em>:
+  </p>
+  <ul>
+    <li><em>Contextual or judgemental queries</em>: "the car parked illegally", "the car in a wealthy neighbourhood", "a car photographed on a quiet street". A captioner can render scene context ("residential Altbau facade," "narrow cobbled street with tram tracks") in the same vocabulary as the query, whereas the image encoder sees a car in a street either way.</li>
+    <li><em>Compositional queries with structured fields</em>: "hatchbacks photographed from behind at dusk". My schema already emits <code>body_style</code>, <code>angle</code>, and <code>lighting</code> as clean tokens, so a caption-space search can conjunct them more cleanly than a pixel-space search that has to entangle all three at once.</li>
+    <li><em>Negation and quantification</em>: the exact failure mode from Query 2. Structured captions could support "cars with no visible license plate" or "cars where a person is present" via post-filter on the JSON, which pure retrieval cannot.</li>
+  </ul>
+  <p>
+    Not testing these was a scoping decision I would revisit. See <em>Reflection</em> below.
+  </p>
+
+  <hr>
+
+  <h2 class="section">Reflection</h2>
+  <p>
+    I came into this project expecting Level 2 to win. The VLM sounded like the "smarter" system. It <em>understands</em> the image, doesn't it, in a way SigLIP doesn't? It turns out that framing was wrong on both sides. SigLIP isn't understanding-less: a joint text–image space trained on billions of pairs already encodes a very rich notion of what "red" or "hatchback" or "back angle" looks like. And Gemma, however articulate, becomes a bottleneck the moment its captions are the only view of the image the downstream system gets.
+  </p>
+  <p>
+    The moment that surprised me most was Query 11: <code>grill</code>. The system returned a high-similarity image with no visible grill at all. That inverted my mental model of how these embeddings work. I had assumed "grill" would be a fairly concrete visual signature. In practice, the concept lives in a fuzzier region near "car front," "chrome," "vertical slats," and "BMW badge," and the embedding will happily return an image that shares those neighbours even if the specific object isn't present. It made the mis-seeing dossiers feel less like bugs and more like a natural property of similarity-based retrieval.
+  </p>
+  <p>
+    What I'd do differently: design the query set adversarially rather than intuitively. My queries followed the shape of my own curiosity ("can it tell a BMW from a VW?"), which pushed almost every test into pixel-friendly territory. A more rigorous version of this project would fix a query set <em>before</em> building either system, split it into "pixel-friendly," "caption-friendly," and "should fail," and use precision@k rather than my hand-marked half-points. That's Level 3 territory, and it's what I'd start with next time.
+  </p>
+
+  <hr>
+
+  <h2 class="section">Limitations</h2>
+  <ul>
+    <li><strong>Corpus size.</strong> 71 images is small; failure modes I observed are illustrative, not statistical. A larger corpus would let me distinguish reliable patterns from anecdotes.</li>
+    <li><strong>Brand skew.</strong> ~75% BMW was deliberate for intra-brand testing, but it makes cross-brand queries operate over a very small denominator (18 non-BMWs). The one-off SEAT / Dodge / Hyundai etc. cases can't be generalised.</li>
+    <li><strong>Manual scoring.</strong> Success percentages are my own judgement on each result, with half-points for ambiguous cases. There's no gold-standard set behind them and no inter-rater agreement. This is subjective evaluation, not a precision@k measurement.</li>
+    <li><strong>Query design.</strong> As discussed in <em>When does Level 2 win?</em>, my queries were visually grounded and therefore biased toward Level 1's strengths. A Level 2–favourable query set was not tested.</li>
+    <li><strong>Model choices.</strong> Only <code>google/siglip-base-patch16-224</code> and <code>google/gemma-3-4b-it</code> (4-bit) were evaluated. A larger SigLIP variant, CLIP, or a stronger VLM might shift the balance.</li>
+    <li><strong>Caption quality unverified.</strong> I didn't independently audit Gemma's captions for accuracy before embedding them. Some Level 2 failures may be caption errors upstream of retrieval, not retrieval errors.</li>
+    <li><strong>No evaluation layer.</strong> A formal precision@k evaluation with a fixed gold-standard query set is a Level 3 requirement and is out of scope here.</li>
+  </ul>
+
+  <hr>
+
+  <h2 class="section">References</h2>
+  <ul>
+    <li>Zhai, X., Mustafa, B., Kolesnikov, A., & Beyer, L. (2023). <em>Sigmoid Loss for Language Image Pre-Training</em>. ICCV. <a href="https://arxiv.org/abs/2303.15343">arXiv:2303.15343</a></li>
+    <li>Radford, A., Kim, J. W., Hallacy, C., et al. (2021). <em>Learning Transferable Visual Models from Natural Language Supervision</em> (CLIP). ICML. <a href="https://arxiv.org/abs/2103.00020">arXiv:2103.00020</a></li>
+    <li>Google (2025). <em>Gemma 3 Technical Report</em>. <a href="https://ai.google.dev/gemma">ai.google.dev/gemma</a></li>
+    <li>Dettmers, T., Pagnoni, A., Holtzman, A., & Zettlemoyer, L. (2023). <em>QLoRA: Efficient Finetuning of Quantized LLMs</em> (bitsandbytes 4-bit loading). <a href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a></li>
+    <li>Ruiz, N., Li, Y., Jampani, V., et al. (2023). <em>DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</em>. Used as the visual reference for this project page. <a href="https://dreambooth.github.io">dreambooth.github.io</a></li>
+    <li>Abid, A., Abdalla, A., Abid, A., et al. (2019). <em>Gradio: Hassle-Free Sharing and Testing of ML Models in the Wild</em>. <a href="https://gradio.app">gradio.app</a></li>
+    <li>Course starter notebook, <em>CompSci for Designers 2</em>, TH Nürnberg, provided by the course instructors.</li>
+  </ul>
+
+  <h2 class="section" id="bibtex">BibTeX</h2>
+<pre><code>@misc{hotwheels2026,
+  title  = {Hot Wheels: Semantic Image Search: A Multimodal Archive Companion},
+  author = {Amirkhani, Nick},
+  year   = {2026},
+  note   = {MA Design for Digital Futures, Technische Hochschule Nürnberg. CompSci for Designers 2, Level 2 (The Companion).},
+  howpublished = {\url{https://github.com/}}
+}</code></pre>
+
+  <h2 class="section">Use of AI tools</h2>
+  <p>
+    I used Claude (Anthropic) throughout this project — as a coding assistant when debugging the notebook (gdown quota errors, cache invalidation, zip extraction bugs), as a technical explainer when I needed to understand what SigLIP's sigmoid-loss cosine ranges actually meant for my similarity scores, and as a writing collaborator when drafting the initial structure of this project page. I edited, rewrote, and tweaked its output throughout to fit my voice and my findings.
+  </p>
+  <p>
+    All reflections, notes, query design, and grading of system performance in this document are my own. Every retrieval-atlas percentage, every success/failure judgment, the decision to add the <code>people</code> field to the caption schema after the first iteration missed it, the mis-seeing dossier analyses, and every claim about what the system got right or wrong came from me running the queries, looking at the outputs, and deciding what I saw.
+  </p>
+
+  <h2 class="section">Acknowledgements</h2>
+  <p>
+    Thanks to Moritz Schwind and Christopher Kopic for the course <em>CompSci for Designers 2</em>, to the strangers in Munich and Nuremberg whose parked cars became this corpus, and to the one gentleman who very reasonably asked why I was photographing his BMW.
+  </p>
+
+  <div class="footer">
+    Hot Wheels · MA Design for Digital Futures · Technische Hochschule Nürnberg
+  </div>
+
+</div>
+
+<!-- Lightbox for click-to-expand images -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="lightbox-close" aria-label="Close">Close ×</button>
+  <img alt="">
+  <div class="lightbox-hint">Click anywhere outside the image, press Esc, or hit Close to dismiss</div>
+</div>
+
+<script>
+(function () {
+  const lb = document.getElementById('lightbox');
+  const img = lb.querySelector('img');
+  const closeBtn = lb.querySelector('.lightbox-close');
+
+  function open(href, alt) {
+    img.src = href;
+    img.alt = alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    lb.classList.remove('open');
+    img.src = '';
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.card-images a, figure a').forEach(function (a) {
+    // Only attach if the anchor wraps an image
+    if (!a.querySelector('img')) return;
+    a.addEventListener('click', function (e) {
+      // Middle-click, cmd/ctrl-click still open in new tab
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const innerImg = a.querySelector('img');
+      open(a.href, innerImg ? innerImg.alt : '');
+    });
+  });
+
+  // Close on backdrop click (but not on the image itself)
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === closeBtn || e.target.classList.contains('lightbox-hint')) close();
+  });
+  closeBtn.addEventListener('click', close);
+
+  // Esc to close
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
+</body>
+</html>
