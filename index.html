@@ -539,7 +539,7 @@
 
   <h2 class="section">Abstract</h2>
   <p>
-    <em>Hot Wheels</em> is a two-level image retrieval system built over a personal archive of 71 spontaneous "point-and-shoot" street photographs of cars, roughly three-quarters of which are BMWs. Level 1 (<em>The Finder</em>) performs pure vision retrieval using SigLIP image embeddings and cosine similarity in a shared text–image latent space. Level 2 (<em>The Companion</em>) generates structured captions for every image with a quantized Gemma 3 VLM, embeds those captions in the same space, and lets the same query hit either route. Across 11 progressively harder queries in Level 1 and 5 head-to-head Level 1 vs Level 2 comparisons, the study characterises where each route succeeds, where it hallucinates, and what that reveals about the difference between "seeing pixels" and "reading captions of pixels." The corpus and both pre-built cache artifacts are distributed as a single public Google Drive folder, pulled into Colab via <code>gdown</code> on first run. No Drive mount, no per-user setup, no GPU jobs needed to reproduce the demo.
+    <em>Hot Wheels</em> is a two-level image retrieval system built over a personal archive of 71 spontaneous "point-and-shoot" street photographs of cars, roughly three-quarters of which are BMWs. Level 1 (<em>The Finder</em>) performs pure vision retrieval using SigLIP image embeddings and cosine similarity in a shared text–image latent space. Level 2 (<em>The Companion</em>) generates structured captions for every image with a quantized Gemma 3 VLM, embeds those captions in the same space, and lets the same query hit either route. Across 11 progressively harder queries in Level 1 and 6 head-to-head Level 1 vs Level 2 comparisons, the study characterises where each route succeeds, where it hallucinates, and what that reveals about the difference between "seeing pixels" and "reading captions of pixels." The corpus and both pre-built cache artifacts are distributed as a single public Google Drive folder, pulled into Colab via <code>gdown</code> on first run. No Drive mount, no per-user setup, no GPU jobs needed to reproduce the demo.
   </p>
 
   <h2 class="section">Dataset</h2>
@@ -769,7 +769,7 @@
 
   <h2 class="section">Level 1 · The Finder</h2>
   <p>
-    <strong>Description.</strong> A semantic image search engine. Upload a batch of images once, the system embeds them into a vector space using SigLIP, and then any text query gets embedded into that same space and compared against every image via cosine similarity. Top matches are returned in a Gradio UI. No captions, no generation. Pure retrieval.
+    <strong>Description:</strong> A semantic image search engine. Upload a batch of images once, the system embeds them into a vector space using SigLIP, and then any text query gets embedded into that same space and compared against every image via cosine similarity. Top matches are returned in a Gradio UI. No captions, no generation. Pure retrieval.
   </p>
   <p>
     <strong>What the cache does.</strong> It skips the embedding pass on future sessions by saving the corpus embeddings to disk and loading them back later. Embedding 71 images on a T4 is fast (~5 seconds), so the cache isn't about speed. It's about not having to re-upload 71 files every time you reconnect to Colab.
@@ -892,7 +892,7 @@
 
   <h2 class="section">Level 2 · The Companion</h2>
   <p>
-    <strong>Description.</strong> Level 2 asks a different question: what if we retrieve over machine-generated <em>descriptions</em> of the images rather than the images themselves? A quantized Gemma 3 (4B, 4-bit) VLM captions every image in the corpus into a structured JSON blob. Those JSON captions are then flattened into natural-language strings, embedded with SigLIP's text encoder, and searched exactly like Level 1, but the vectors now represent language <em>about</em> the pictures instead of the pictures themselves.
+    <strong>Description:</strong> Level 2 asks a different question: what if we retrieve over machine-generated <em>descriptions</em> of the images rather than the images themselves? A quantized Gemma 3 (4B, 4-bit) VLM captions every image in the corpus into a structured JSON blob. Those JSON captions are then flattened into natural-language strings, embedded with SigLIP's text encoder, and searched exactly like Level 1, but the vectors now represent language <em>about</em> the pictures instead of the pictures themselves.
   </p>
 
   <h3 class="subsection">Schema & captioning prompt</h3>
@@ -1051,10 +1051,10 @@ Output ONLY the JSON object. No preamble, no explanation, no code fences."""</co
     Across every shared query except one, direct SigLIP retrieval over pixels beat SigLIP retrieval over VLM-generated captions. But Level 2 pulled ahead in one clear case, and did something else Level 1 fundamentally can't.
   </p>
   <p>
-    <strong>Where Level 2 won retrieval.</strong> Shared Query 5 (<code>car and person</code>) — Level 1 returned zero images with visible people, Level 2 pulled at least one. Small background concepts like people never accumulate enough pixel signal to compete against the car-shaped dominant subject. Level 2 sidesteps this by having a captioner <em>describe</em> what's in the frame, including things the image encoder would never surface on its own.
+    <strong>Where Level 2 won retrieval:</strong> Shared Query 5 (<code>car and person</code>) — Level 1 returned zero images with visible people, Level 2 pulled at least one. Small background concepts like people never accumulate enough pixel signal to compete against the car-shaped dominant subject. Level 2 sidesteps this by having a captioner <em>describe</em> what's in the frame, including things the image encoder would never surface on its own.
   </p>
   <p>
-    <strong>Where the grounded chat did something Level 1 can't do at all.</strong> Beyond retrieval, Level 2 can articulate what's <em>missing</em>. When <code>car and person</code> pulled seven images with people only in the background, Gemma explicitly said none of them showed people directly interacting with the vehicles. That kind of readout — narrating the results with knowledge of what wasn't found — is only possible because a language model is doing the summarization. Level 1 can only rank; it can't reflect.
+    <strong>Where the grounded chat did something Level 1 can't do at all:</strong> Beyond retrieval, Level 2 can articulate what's <em>missing</em>. When <code>car and person</code> pulled seven images with people only in the background, Gemma explicitly said none of them showed people directly interacting with the vehicles. That kind of readout — narrating the results with knowledge of what wasn't found — is only possible because a language model is doing the summarization. Level 1 can only rank; it can't reflect.
   </p>
 
   <h3 class="subsection">When does Level 2 win?</h3>
